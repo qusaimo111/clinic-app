@@ -3,8 +3,8 @@
   "short_name": "عيادة S",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#06b6d4",
+  "background_color": "#f8fafc",
+  "theme_color": "#0d9488",
   "orientation": "portrait-primary",
   "icons": [
     {

@@ -2,272 +2,2945 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نظام العيادة الشامل</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="نظام إدارة عيادة الجلدية الشامل - متابعة المرضى والزيارات والمدفوعات والديون بسهولة وخصوصية كاملة.">
+    <meta name="theme-color" content="#0d9488">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="عيادة S">
+    <title>عيادة الجلدية — نظام إدارة العيادة</title>
     <link rel="manifest" href="manifest.json">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        :root { color-scheme: dark; }
-        body { font-family: 'Cairo', sans-serif; }
+        /* =========================================================
+           Design System — Light Medical SaaS (RTL-first)
+           ========================================================= */
+        :root {
+            color-scheme: light;
+
+            /* Brand & Primary (Medical Teal harmonized with logo.png) */
+            --primary: #0d9488;
+            --primary-hover: #0f766e;
+            --primary-active: #115e59;
+            --primary-soft: #f0fdfa;
+            --primary-border: #99f6e4;
+            --primary-ring: rgba(13, 148, 136, 0.18);
+
+            /* Neutrals (Slate scale) */
+            --bg: #f8fafc;
+            --bg-subtle: #f1f5f9;
+            --surface: #ffffff;
+            --surface-hover: #f8fafc;
+            --border: #e2e8f0;
+            --border-strong: #cbd5e1;
+
+            /* Typography */
+            --text: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --text-light: #94a3b8;
+
+            /* Semantic Status */
+            --emerald: #059669;
+            --emerald-hover: #047857;
+            --emerald-soft: #ecfdf5;
+            --emerald-border: #a7f3d0;
+
+            --sky: #0284c7;
+            --sky-hover: #0369a1;
+            --sky-soft: #f0f9ff;
+            --sky-border: #bae6fd;
+
+            --red: #dc2626;
+            --red-hover: #b91c1c;
+            --red-soft: #fef2f2;
+            --red-border: #fecaca;
+
+            --amber: #d97706;
+            --amber-hover: #b45309;
+            --amber-soft: #fffbeb;
+            --amber-border: #fde68a;
+
+            --indigo: #4f46e5;
+            --indigo-soft: #eef2ff;
+            --indigo-border: #c7d2fe;
+
+            /* Layout */
+            --sidebar-width: 268px;
+            --header-height: 68px;
+            --bottom-nav-height: 68px;
+
+            /* Radii */
+            --radius-sm: 10px;
+            --radius-md: 14px;
+            --radius-lg: 18px;
+            --radius-full: 9999px;
+
+            /* Shadows */
+            --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+            --shadow-md: 0 6px 16px -4px rgba(15, 23, 42, 0.07), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+            --shadow-lg: 0 20px 36px -12px rgba(15, 23, 42, 0.16), 0 4px 12px -4px rgba(15, 23, 42, 0.06);
+
+            /* Motion */
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --t-fast: 160ms var(--ease);
+            --t-base: 240ms var(--ease);
+        }
+
+        /* =========================================================
+           Reset & Base
+           ========================================================= */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-tap-highlight-color: transparent;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.55;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+            font-size: inherit;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: transparent;
+        }
+
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        label.btn:focus-within {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        .tabular {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* =========================================================
+           Icons
+           ========================================================= */
+        .icon {
+            width: 20px;
+            height: 20px;
+            display: inline-block;
+            flex-shrink: 0;
+            stroke: currentColor;
+            stroke-width: 1.9;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+        }
+
+        .icon-sm { width: 17px; height: 17px; }
+        .icon-xs { width: 15px; height: 15px; }
+        .icon-lg { width: 24px; height: 24px; }
+        .icon-xl { width: 32px; height: 32px; }
+
+        /* =========================================================
+           App Shell (Desktop Sidebar + Sticky Header + Mobile Bottom Nav)
+           ========================================================= */
+        .app-shell {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Desktop Sidebar (right side in RTL) */
+        .sidebar {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: var(--sidebar-width);
+            background: var(--surface);
+            border-left: 1px solid var(--border);
+            flex-direction: column;
+            padding: 1.25rem 1rem;
+            z-index: 40;
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            padding: 0.45rem 0.5rem 1.35rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 1.25rem;
+        }
+
+        .brand-logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary-border);
+            box-shadow: var(--shadow-xs);
+            flex-shrink: 0;
+            background: #071e26;
+        }
+
+        .brand-logo-sm {
+            width: 38px;
+            height: 38px;
+        }
+
+        .brand-text {
+            min-width: 0;
+        }
+
+        .brand-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1.25;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .brand-subtitle {
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .sidebar-nav-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text-light);
+            padding: 0 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            flex: 1;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            width: 100%;
+            padding: 0.72rem 0.9rem;
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            font-size: 0.94rem;
+            font-weight: 600;
+            transition: background-color var(--t-fast), color var(--t-fast), transform var(--t-fast);
+            text-align: right;
+            position: relative;
+        }
+
+        .nav-item:hover {
+            background: var(--bg-subtle);
+            color: var(--text);
+        }
+
+        .nav-item.active {
+            background: var(--primary-soft);
+            color: var(--primary-hover);
+            font-weight: 700;
+        }
+
+        .nav-item.active::before {
+            content: '';
+            position: absolute;
+            right: -1rem;
+            top: 22%;
+            bottom: 22%;
+            width: 3.5px;
+            background: var(--primary);
+            border-radius: 4px 0 0 4px;
+        }
+
+        .nav-badge {
+            margin-right: auto;
+            font-size: 0.72rem;
+            font-weight: 700;
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
+            padding: 0.12rem 0.52rem;
+            border-radius: var(--radius-full);
+            min-width: 1.5rem;
+            text-align: center;
+            transition: background-color var(--t-fast), color var(--t-fast);
+        }
+
+        .nav-item.active .nav-badge {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding: 0.9rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .sidebar-footer-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: var(--radius-sm);
+            background: var(--emerald-soft);
+            color: var(--emerald);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .sidebar-footer-text {
+            font-size: 0.76rem;
+            line-height: 1.4;
+            color: var(--text-muted);
+        }
+
+        .sidebar-footer-text strong {
+            display: block;
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        /* Main Area */
+        .main-wrapper {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding-bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px) + 1rem);
+        }
+
+        /* Sticky Header */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            height: var(--header-height);
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 1rem;
+            gap: 0.75rem;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            min-width: 0;
+        }
+
+        .mobile-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            min-width: 0;
+        }
+
+        .topbar-heading {
+            min-width: 0;
+        }
+
+        .topbar-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1.25;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .topbar-subtitle {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            flex-shrink: 0;
+        }
+
+        .date-chip {
+            display: none;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.42rem 0.78rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-full);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .btn.topbar-cta {
+            display: none;
+        }
+
+        /* Mobile Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 40;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-top: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            padding: 0.45rem 0.5rem calc(0.45rem + env(safe-area-inset-bottom, 0px));
+            box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.04);
+        }
+
+        .bottom-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.2rem;
+            padding: 0.35rem 0.25rem;
+            border-radius: var(--radius-md);
+            color: var(--text-muted);
+            font-size: 0.73rem;
+            font-weight: 600;
+            transition: color var(--t-fast), background-color var(--t-fast);
+            position: relative;
+        }
+
+        .bottom-nav-icon-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 28px;
+            border-radius: var(--radius-full);
+            transition: background-color var(--t-fast), transform var(--t-fast);
+            position: relative;
+        }
+
+        .bottom-nav-item.active {
+            color: var(--primary-hover);
+            font-weight: 700;
+        }
+
+        .bottom-nav-item.active .bottom-nav-icon-wrap {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .bottom-nav-item:active .bottom-nav-icon-wrap {
+            transform: scale(0.94);
+        }
+
+        .mobile-nav-dot {
+            position: absolute;
+            top: 0px;
+            left: 5px;
+            min-width: 16px;
+            height: 16px;
+            padding: 0 4px;
+            border-radius: var(--radius-full);
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 0.62rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1.5px solid #ffffff;
+        }
+
+        /* Content Container */
+        .content {
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 1.25rem 1rem 1.5rem;
+            flex: 1;
+        }
+
+        /* Section Animation */
+        .tab-section {
+            animation: sectionEnter 260ms var(--ease) both;
+        }
+
+        @keyframes sectionEnter {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =========================================================
+           Buttons
+           ========================================================= */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+            padding: 0.65rem 1.15rem;
+            border-radius: var(--radius-sm);
+            transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast), transform var(--t-fast), box-shadow var(--t-fast);
+            white-space: nowrap;
+            cursor: pointer;
+            text-decoration: none;
+            user-select: none;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 1px 2px rgba(13, 148, 136, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-xs);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg);
+            border-color: var(--border-strong);
+            color: var(--text);
+        }
+
+        .btn-emerald {
+            background: var(--emerald);
+            color: #ffffff;
+            box-shadow: 0 1px 2px rgba(5, 150, 105, 0.22);
+        }
+
+        .btn-emerald:hover {
+            background: var(--emerald-hover);
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
+        }
+
+        .btn-amber-soft {
+            background: var(--amber-soft);
+            color: var(--amber-hover);
+            border: 1px solid var(--amber-border);
+        }
+
+        .btn-amber-soft:hover {
+            background: #fef3c7;
+            border-color: #fcd34d;
+        }
+
+        .btn-danger {
+            background: var(--red);
+            color: #ffffff;
+        }
+
+        .btn-danger:hover {
+            background: var(--red-hover);
+        }
+
+        .btn-danger-soft {
+            background: var(--red-soft);
+            color: var(--red);
+            border: 1px solid var(--red-border);
+        }
+
+        .btn-danger-soft:hover {
+            background: #fee2e2;
+        }
+
+        .btn-sky-soft {
+            background: var(--sky-soft);
+            color: var(--sky-hover);
+            border: 1px solid var(--sky-border);
+        }
+
+        .btn-sky-soft:hover {
+            background: #e0f2fe;
+        }
+
+        .btn-sm {
+            padding: 0.42rem 0.78rem;
+            font-size: 0.82rem;
+            border-radius: 9px;
+        }
+
+        .btn-lg {
+            padding: 0.82rem 1.4rem;
+            font-size: 0.98rem;
+            border-radius: var(--radius-md);
+        }
+
+        .btn-icon {
+            padding: 0.45rem;
+            border-radius: 9px;
+            color: var(--text-secondary);
+            transition: background-color var(--t-fast), color var(--t-fast);
+        }
+
+        .btn-icon:hover {
+            background: var(--bg-subtle);
+            color: var(--text);
+        }
+
+        /* =========================================================
+           Cards & Shared Surfaces
+           ========================================================= */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 1.15rem 1.25rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-title-group {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            min-width: 0;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1.3;
+        }
+
+        .card-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .card-body {
+            padding: 1.25rem;
+        }
+
+        /* =========================================================
+           Dashboard View
+           ========================================================= */
+        .section-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        /* Quick Intro Strip (compact, functional) */
+        .welcome-strip {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.85rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1rem 1.25rem;
+            box-shadow: var(--shadow-xs);
+        }
+
+        .welcome-copy h2 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 0.1rem;
+        }
+
+        .welcome-copy p {
+            font-size: 0.83rem;
+            color: var(--text-muted);
+        }
+
+        .welcome-actions {
+            display: flex;
+            gap: 0.55rem;
+            flex-wrap: wrap;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.9rem;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.15rem 1.2rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            transition: transform var(--t-fast), box-shadow var(--t-fast), border-color var(--t-fast);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--border-strong);
+        }
+
+        .stat-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 0.65rem;
+        }
+
+        .stat-label {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            line-height: 1.35;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .stat-icon--teal { background: var(--primary-soft); color: var(--primary); }
+        .stat-icon--emerald { background: var(--emerald-soft); color: var(--emerald); }
+        .stat-icon--red { background: var(--red-soft); color: var(--red); }
+        .stat-icon--indigo { background: var(--indigo-soft); color: var(--indigo); }
+        .stat-icon--sky { background: var(--sky-soft); color: var(--sky); }
+
+        .stat-values {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .stat-money-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .stat-amount {
+            font-size: 1.28rem;
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+        }
+
+        .stat-amount--debt { color: var(--red); }
+        .stat-amount--emerald { color: var(--emerald); }
+        .stat-amount--teal { color: var(--primary-hover); }
+
+        .currency-tag {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.12rem 0.48rem;
+            border-radius: var(--radius-full);
+            background: var(--bg-subtle);
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        .currency-tag--usd {
+            background: var(--emerald-soft);
+            color: var(--emerald);
+        }
+
+        .currency-tag--debt {
+            background: var(--red-soft);
+            color: var(--red);
+        }
+
+        .stat-big-number {
+            font-size: 2.35rem;
+            font-weight: 800;
+            color: var(--indigo);
+            line-height: 1.05;
+        }
+
+        .stat-meta {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Dashboard Lower Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        /* Recent Visits List */
+        .recent-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .recent-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.85rem 1.25rem;
+            border-bottom: 1px solid var(--border);
+            transition: background-color var(--t-fast);
+        }
+
+        .recent-item:last-child {
+            border-bottom: none;
+        }
+
+        .recent-item:hover {
+            background: var(--surface-hover);
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--primary-soft);
+            color: var(--primary-hover);
+            border: 1px solid var(--primary-border);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.82rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .avatar--debt {
+            background: var(--red-soft);
+            color: var(--red);
+            border-color: var(--red-border);
+        }
+
+        .recent-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .recent-name {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .recent-sub {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .recent-right {
+            text-align: left;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.2rem;
+        }
+
+        .recent-paid {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        /* Backup Card */
+        .backup-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .backup-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            padding: 0.85rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .backup-note .icon {
+            color: var(--primary);
+            margin-top: 0.15rem;
+        }
+
+        .backup-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.65rem;
+        }
+
+        .backup-stats-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            padding-top: 0.75rem;
+            border-top: 1px dashed var(--border);
+        }
+
+        .backup-stats-row strong {
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        /* =========================================================
+           Badges
+           ========================================================= */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.28rem;
+            padding: 0.18rem 0.58rem;
+            border-radius: var(--radius-full);
+            font-size: 0.73rem;
+            font-weight: 700;
+            white-space: nowrap;
+            line-height: 1.3;
+        }
+
+        .badge-emerald {
+            background: var(--emerald-soft);
+            color: var(--emerald);
+            border: 1px solid var(--emerald-border);
+        }
+
+        .badge-red {
+            background: var(--red-soft);
+            color: var(--red);
+            border: 1px solid var(--red-border);
+        }
+
+        .badge-teal {
+            background: var(--primary-soft);
+            color: var(--primary-hover);
+            border: 1px solid var(--primary-border);
+        }
+
+        .badge-amber {
+            background: var(--amber-soft);
+            color: var(--amber-hover);
+            border: 1px solid var(--amber-border);
+        }
+
+        .badge-slate {
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+
+        /* =========================================================
+           Form (Add / Edit Visit)
+           ========================================================= */
+        .form-card {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.05rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.38rem;
+        }
+
+        .form-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .req-mark {
+            color: var(--red);
+            font-weight: 800;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-control {
+            width: 100%;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 0.72rem 0.9rem;
+            font-size: 0.94rem;
+            font-weight: 500;
+            color: var(--text);
+            transition: background-color var(--t-fast), border-color var(--t-fast), box-shadow var(--t-fast);
+        }
+
+        .form-control::placeholder {
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        .form-control:hover {
+            border-color: var(--border-strong);
+        }
+
+        .form-control:focus {
+            background: var(--surface);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3.5px var(--primary-ring);
+            outline: none;
+        }
+
+        .form-control.has-suffix {
+            padding-left: 3.4rem;
+        }
+
+        .input-suffix {
+            position: absolute;
+            left: 0.75rem;
+            font-size: 0.76rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.12rem 0.45rem;
+            pointer-events: none;
+        }
+
+        /* Currency Segmented Switcher (synced with #currency select) */
+        .currency-switch {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 0.28rem;
+            border-radius: var(--radius-sm);
+        }
+
+        .currency-option {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            padding: 0.56rem 0.45rem;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            transition: background-color var(--t-fast), color var(--t-fast), box-shadow var(--t-fast);
+        }
+
+        .currency-option:hover {
+            color: var(--text);
+        }
+
+        .currency-option.active {
+            background: var(--surface);
+            color: var(--primary-hover);
+            box-shadow: var(--shadow-xs);
+            border: 1px solid var(--primary-border);
+        }
+
+        /* Live Payment Preview */
+        .payment-preview {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.65rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 0.9rem 1rem;
+            transition: border-color var(--t-fast), background-color var(--t-fast);
+        }
+
+        .payment-preview.has-debt {
+            background: var(--red-soft);
+            border-color: var(--red-border);
+        }
+
+        .payment-preview.is-paid {
+            background: var(--emerald-soft);
+            border-color: var(--emerald-border);
+        }
+
+        .preview-cell {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+            min-width: 0;
+        }
+
+        .preview-label {
+            font-size: 0.73rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .preview-value {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .payment-preview.has-debt .preview-debt-val {
+            color: var(--red);
+        }
+
+        .payment-preview.is-paid .preview-debt-val {
+            color: var(--emerald);
+        }
+
+        .form-actions {
+            display: flex;
+            flex-direction: column-reverse;
+            gap: 0.65rem;
+            margin-top: 0.4rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        /* =========================================================
+           Records View (Search, Filters, Table + Mobile Cards)
+           ========================================================= */
+        .records-toolbar {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            padding: 1.15rem 1.25rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .records-toolbar-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .records-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 0.85rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-full);
+            padding: 0.66rem 2.65rem 0.66rem 2.5rem;
+            font-size: 0.9rem;
+            color: var(--text);
+            transition: background-color var(--t-fast), border-color var(--t-fast), box-shadow var(--t-fast);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-light);
+        }
+
+        .search-input:focus {
+            background: var(--surface);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3.5px var(--primary-ring);
+            outline: none;
+        }
+
+        .search-clear {
+            position: absolute;
+            left: 0.55rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            background: var(--bg-subtle);
+            transition: background-color var(--t-fast), color var(--t-fast);
+        }
+
+        .search-clear:hover {
+            background: var(--border);
+            color: var(--text);
+        }
+
+        .filter-pills {
+            display: flex;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-pill {
+            padding: 0.42rem 0.88rem;
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            font-weight: 700;
+            background: var(--bg);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+            transition: all var(--t-fast);
+        }
+
+        .filter-pill:hover {
+            border-color: var(--border-strong);
+            color: var(--text);
+        }
+
+        .filter-pill.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        /* Desktop Table */
+        .table-wrap {
+            display: none;
+            overflow-x: auto;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+            font-size: 0.85rem;
+        }
+
+        .data-table thead th {
+            background: var(--bg);
+            color: var(--text-secondary);
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 0.8rem 0.65rem;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        .data-table tbody tr {
+            border-bottom: 1px solid var(--border);
+            transition: background-color var(--t-fast);
+        }
+
+        .data-table tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        .data-table tbody tr:hover {
+            background: var(--surface-hover);
+        }
+
+        .data-table tbody td {
+            padding: 0.8rem 0.65rem;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        .cell-patient {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+        }
+
+        .cell-patient-name {
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .cell-treatment {
+            max-width: 135px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: var(--text-muted);
+        }
+
+        .cell-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.3rem;
+        }
+
+        .cell-actions .btn-sm {
+            padding: 0.36rem 0.58rem;
+            font-size: 0.76rem;
+            gap: 0.28rem;
+        }
+
+        /* Mobile Records Cards */
+        .mobile-records-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            padding: 1rem;
+        }
+
+        .record-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            box-shadow: var(--shadow-xs);
+        }
+
+        .record-card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 0.65rem;
+        }
+
+        .record-card-person {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            min-width: 0;
+        }
+
+        .record-card-name {
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1.25;
+        }
+
+        .record-card-date {
+            font-size: 0.77rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .record-card-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.28rem;
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+        }
+
+        .record-card-details strong {
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        .record-card-money {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.45rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 0.65rem;
+        }
+
+        .money-col {
+            display: flex;
+            flex-direction: column;
+            gap: 0.12rem;
+            text-align: center;
+        }
+
+        .money-col-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .money-col-val {
+            font-size: 0.86rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .money-col-val.paid { color: var(--primary-hover); }
+        .money-col-val.debt { color: var(--red); }
+        .money-col-val.zero { color: var(--emerald); }
+
+        .record-card-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.55rem;
+        }
+
+        /* =========================================================
+           Empty States
+           ========================================================= */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2.75rem 1.25rem;
+            gap: 0.7rem;
+        }
+
+        .empty-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 18px;
+            background: var(--bg-subtle);
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.2rem;
+        }
+
+        .empty-title {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .empty-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            max-width: 320px;
+            line-height: 1.5;
+        }
+
+        /* =========================================================
+           Toast Notifications
+           ========================================================= */
+        .toast-container {
+            position: fixed;
+            bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px) + 0.75rem);
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            width: calc(100% - 2rem);
+            max-width: 400px;
+            pointer-events: none;
+        }
+
+        .toast {
+            pointer-events: auto;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 0.82rem 1rem;
+            box-shadow: var(--shadow-lg);
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text);
+            animation: toastIn 260ms var(--ease) both;
+            cursor: pointer;
+        }
+
+        .toast.toast-out {
+            animation: toastOut 200ms ease forwards;
+        }
+
+        .toast-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .toast--success .toast-icon { background: var(--emerald-soft); color: var(--emerald); }
+        .toast--error .toast-icon { background: var(--red-soft); color: var(--red); }
+        .toast--warning .toast-icon { background: var(--amber-soft); color: var(--amber); }
+        .toast--info .toast-icon { background: var(--sky-soft); color: var(--sky); }
+
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateY(-14px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes toastOut {
+            from { opacity: 1; transform: translateY(0) scale(1); }
+            to { opacity: 0; transform: translateY(-10px) scale(0.96); }
+        }
+
+        /* =========================================================
+           Delete Confirmation Modal
+           ========================================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            background: rgba(15, 23, 42, 0.42);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            animation: fadeIn 180ms ease both;
+        }
+
+        .modal-dialog {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            max-width: 410px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 0.75rem;
+            animation: modalPop 240ms var(--ease) both;
+        }
+
+        .modal-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--red-soft);
+            color: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-title {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .modal-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        .modal-desc strong {
+            color: var(--text);
+        }
+
+        .modal-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.65rem;
+            width: 100%;
+            margin-top: 0.45rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.94) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* =========================================================
+           Responsive Breakpoints
+           ========================================================= */
+        @media (min-width: 540px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .backup-actions {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .form-actions {
+                flex-direction: row;
+                justify-content: flex-start;
+            }
+
+            .form-actions .btn-primary {
+                min-width: 190px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .content {
+                padding: 1.5rem 1.5rem 2rem;
+            }
+
+            .topbar {
+                padding: 0 1.5rem;
+            }
+
+            .date-chip {
+                display: inline-flex;
+            }
+
+            .form-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .col-span-2 {
+                grid-column: span 2;
+            }
+
+            .records-controls {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .search-box {
+                max-width: 380px;
+            }
+
+            .table-wrap {
+                display: block;
+            }
+
+            .mobile-records-list {
+                display: none;
+            }
+
+            .toast-container {
+                top: 1.25rem;
+                bottom: auto;
+                left: 1.5rem;
+                transform: none;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .sidebar {
+                display: flex;
+            }
+
+            .main-wrapper {
+                margin-right: var(--sidebar-width);
+                padding-bottom: 1.5rem;
+            }
+
+            .mobile-brand .brand-logo {
+                display: none;
+            }
+
+            .bottom-nav {
+                display: none;
+            }
+
+            .btn.topbar-cta {
+                display: inline-flex;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1.5fr 1fr;
+                align-items: start;
+            }
+        }
+
+        @media (min-width: 1220px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
     </style>
 </head>
-<body class="bg-gray-900 p-2 md:p-8 text-gray-200">
+<body>
 
-    <div class="max-w-6xl mx-auto space-y-6">
-        <!-- الترويسة وشريط التنقل -->
-        <div class="bg-gray-800 p-4 md:p-6 rounded-xl shadow-lg border-t-4 border-cyan-500 flex flex-col md:flex-row justify-between items-center gap-4">
-            <h1 class="text-2xl font-bold text-cyan-400">نظام إدارة العيادة</h1>
-            <div class="flex gap-2 w-full md:w-auto">
-                <button id="btn-dashboard" onclick="switchTab('dashboard')" class="flex-1 md:flex-none px-4 py-2 rounded-lg font-bold transition bg-cyan-600 text-gray-900 shadow">الرئيسية</button>
-                <button id="btn-add" onclick="switchTab('add')" class="flex-1 md:flex-none px-4 py-2 rounded-lg font-bold transition bg-gray-700 text-gray-400 hover:bg-gray-600">زيارة جديدة</button>
-                <button id="btn-records" onclick="switchTab('records')" class="flex-1 md:flex-none px-4 py-2 rounded-lg font-bold transition bg-gray-700 text-gray-400 hover:bg-gray-600">السجلات</button>
-            </div>
-        </div>
+    <!-- Hidden Reusable SVG Symbol Sprite (Lucide-style crisp medical icons) -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="sr-only" aria-hidden="true">
+        <defs>
+            <symbol id="i-dashboard" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="9" rx="1.5"/>
+                <rect x="14" y="3" width="7" height="5" rx="1.5"/>
+                <rect x="14" y="12" width="7" height="9" rx="1.5"/>
+                <rect x="3" y="16" width="7" height="5" rx="1.5"/>
+            </symbol>
+            <symbol id="i-plus-circle" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 8v8M8 12h8"/>
+            </symbol>
+            <symbol id="i-plus" viewBox="0 0 24 24">
+                <path d="M12 5v14M5 12h14"/>
+            </symbol>
+            <symbol id="i-records" viewBox="0 0 24 24">
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                <rect x="8" y="2" width="8" height="4" rx="1"/>
+                <path d="M9 12h6M9 16h6"/>
+            </symbol>
+            <symbol id="i-trending-up" viewBox="0 0 24 24">
+                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                <polyline points="16 7 22 7 22 13"/>
+            </symbol>
+            <symbol id="i-wallet" viewBox="0 0 24 24">
+                <path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5"/>
+                <path d="M16 13h.01"/>
+            </symbol>
+            <symbol id="i-alert-circle" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 8v4M12 16h.01"/>
+            </symbol>
+            <symbol id="i-users" viewBox="0 0 24 24">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+            </symbol>
+            <symbol id="i-calendar" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <path d="M16 2v4M8 2v4M3 10h18"/>
+            </symbol>
+            <symbol id="i-download" viewBox="0 0 24 24">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <path d="M12 15V3"/>
+            </symbol>
+            <symbol id="i-upload" viewBox="0 0 24 24">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <path d="M12 3v12"/>
+            </symbol>
+            <symbol id="i-search" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+            </symbol>
+            <symbol id="i-x" viewBox="0 0 24 24">
+                <path d="M18 6 6 18M6 6l12 12"/>
+            </symbol>
+            <symbol id="i-edit" viewBox="0 0 24 24">
+                <path d="M12 20h9"/>
+                <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/>
+            </symbol>
+            <symbol id="i-trash" viewBox="0 0 24 24">
+                <path d="M3 6h18"/>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>
+                <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                <path d="M10 11v6M14 11v6"/>
+            </symbol>
+            <symbol id="i-check" viewBox="0 0 24 24">
+                <polyline points="20 6 9 17 4 12"/>
+            </symbol>
+            <symbol id="i-check-circle" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"/>
+                <polyline points="9 12 11 14 15 10"/>
+            </symbol>
+            <symbol id="i-shield" viewBox="0 0 24 24">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <polyline points="9 12 11 14 15 10"/>
+            </symbol>
+            <symbol id="i-info" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 16v-4M12 8h.01"/>
+            </symbol>
+            <symbol id="i-arrow-left" viewBox="0 0 24 24">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </symbol>
+            <symbol id="i-database" viewBox="0 0 24 24">
+                <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>
+            </symbol>
+            <symbol id="i-stethoscope" viewBox="0 0 24 24">
+                <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/>
+                <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/>
+                <circle cx="20" cy="10" r="2"/>
+            </symbol>
+        </defs>
+    </svg>
 
-        <!-- قسم الرئيسية (لوحة التحكم) -->
-        <div id="section-dashboard" class="space-y-6 block animate-fade">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <!-- بطاقة الدخل الشهري -->
-                <div class="bg-gray-800 p-6 rounded-xl shadow-lg border-r-4 border-teal-500 flex flex-col justify-center">
-                    <h3 class="text-gray-400 text-sm mb-2">الدخل (هذا الشهر)</h3>
-                    <p class="text-xl font-bold text-teal-400"><span id="stat-month-syp">0</span> <span class="text-xs text-gray-400">ل.س</span></p>
-                    <p class="text-xl font-bold text-green-400 mt-1"><span id="stat-month-usd">0</span> <span class="text-xs text-gray-400">$</span></p>
-                </div>
-                <!-- بطاقة الدخل اليومي -->
-                <div class="bg-gray-800 p-6 rounded-xl shadow-lg border-r-4 border-cyan-500 flex flex-col justify-center">
-                    <h3 class="text-gray-400 text-sm mb-2">الدخل (اليوم)</h3>
-                    <p class="text-xl font-bold text-cyan-400"><span id="stat-today-syp">0</span> <span class="text-xs text-gray-400">ل.س</span></p>
-                    <p class="text-xl font-bold text-green-400 mt-1"><span id="stat-today-usd">0</span> <span class="text-xs text-gray-400">$</span></p>
-                </div>
-                <!-- بطاقة إجمالي الديون المستحقة -->
-                <div class="bg-gray-800 p-6 rounded-xl shadow-lg border-r-4 border-red-500 flex flex-col justify-center">
-                    <h3 class="text-gray-400 text-sm mb-2">إجمالي الديون المتراكمة</h3>
-                    <p class="text-xl font-bold text-red-400"><span id="stat-debt-syp">0</span> <span class="text-xs text-gray-400">ل.س</span></p>
-                    <p class="text-xl font-bold text-red-500 mt-1"><span id="stat-debt-usd">0</span> <span class="text-xs text-gray-400">$</span></p>
-                </div>
-                <!-- بطاقة عدد المرضى -->
-                <div class="bg-gray-800 p-6 rounded-xl shadow-lg border-r-4 border-indigo-500 flex flex-col justify-center">
-                    <h3 class="text-gray-400 text-sm mb-2">مرضى اليوم</h3>
-                    <p id="stat-today-patients" class="text-4xl font-bold text-indigo-400">0</p>
-                </div>
-            </div>
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
-            <div class="bg-gray-800 p-6 rounded-xl shadow-lg flex flex-col md:flex-row gap-4 items-center justify-between">
-                <div class="text-sm text-gray-400">
-                    <p class="font-bold text-white mb-1">النسخ الاحتياطي والبيانات</p>
-                    <p>قم بتصدير السجلات دورياً للحفاظ عليها، أو استورد ملفاً لاسترجاع بيانات سابقة.</p>
-                </div>
-                <div class="flex gap-2 w-full md:w-auto">
-                    <button onclick="exportToExcel()" class="flex-1 bg-green-600 hover:bg-green-500 text-white px-6 py-2 rounded-lg font-semibold transition shadow-md">
-                        تصدير (Excel)
-                    </button>
-                    <label class="flex-1 bg-yellow-600 hover:bg-yellow-500 text-white px-6 py-2 rounded-lg font-semibold transition shadow-md cursor-pointer text-center">
-                        استيراد (CSV)
-                        <input type="file" accept=".csv" class="hidden" onchange="importFromExcel(event)">
-                    </label>
-                </div>
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle" onclick="handleModalBackdrop(event)">
+        <div class="modal-dialog">
+            <div class="modal-icon">
+                <svg class="icon icon-lg"><use href="#i-trash"/></svg>
             </div>
-        </div>
-
-        <!-- قسم إدخال/تعديل زيارة -->
-        <div id="section-add" class="bg-gray-800 p-6 rounded-xl shadow-lg hidden animate-fade">
-            <div class="flex justify-between items-center mb-6 border-b border-gray-700 pb-2">
-                <h2 id="formTitle" class="text-lg font-semibold text-cyan-100">تسجيل بيانات الزيارة</h2>
-                <button id="cancelEditBtn" onclick="cancelEdit()" class="hidden text-sm bg-red-600 hover:bg-red-500 text-white px-3 py-1 rounded transition">إلغاء التعديل</button>
-            </div>
-            
-            <form id="clinicForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                    <label class="block text-sm text-gray-400 mb-1">اسم المريض</label>
-                    <input type="text" id="patientName" required class="w-full bg-gray-700 border border-gray-600 text-white rounded-lg p-3 focus:ring-2 focus:ring-cyan-500 focus:outline-none transition">
-                </div>
-                <div>
-                    <label class="block text-sm text-gray-400 mb-1">تاريخ الزيارة</label>
-                    <input type="date" id="visitDate" required class="w-full bg-gray-700 border border-gray-600 text-white rounded-lg p-3 focus:ring-2 focus:ring-cyan-500 focus:outline-none transition">
-                </div>
-                <div class="md:col-span-2">
-                    <label class="block text-sm text-gray-400 mb-1">عملة الدفع</label>
-                    <select id="currency" class="w-full bg-gray-700 border border-gray-600 text-white rounded-lg p-3 focus:ring-2 focus:ring-cyan-500 focus:outline-none transition">
-                        <option value="SYP">ليرة سورية (SYP)</option>
-                        <option value="USD">دولار أمريكي (USD)</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-sm text-gray-400 mb-1">إجمالي تكلفة العلاج</label>
-                    <input type="text" id="totalCost" required class="w-full bg-gray-700 border border-gray-600 text-white rounded-lg p-3 focus:ring-2 focus:ring-cyan-500 focus:outline-none transition" placeholder="مثال: 1000">
-                </div>
-                <div>
-                    <label class="block text-sm text-gray-400 mb-1">المبلغ المدفوع فعلياً</label>
-                    <input type="text" id="payment" required class="w-full bg-gray-700 border border-gray-600 text-white rounded-lg p-3 focus:ring-2 focus:ring-cyan-500 focus:outline-none transition" placeholder="مثال: 500">
-                </div>
-                <div>
-                    <label class="block text-sm text-gray-400 mb-1">الحالة الطبية / التشخيص</label>
-                    <input type="text" id="condition" required class="w-full bg-gray-700 border border-gray-600 text-white rounded-lg p-3 focus:ring-2 focus:ring-cyan-500 focus:outline-none transition">
-                </div>
-                <div>
-                    <label class="block text-sm text-gray-400 mb-1">المعالجة / ملاحظات</label>
-                    <input type="text" id="treatment" class="w-full bg-gray-700 border border-gray-600 text-white rounded-lg p-3 focus:ring-2 focus:ring-cyan-500 focus:outline-none transition">
-                </div>
-                <div class="md:col-span-2 mt-4">
-                    <button type="submit" id="submitBtn" class="w-full bg-cyan-600 hover:bg-cyan-500 text-gray-900 font-bold py-3 rounded-lg transition shadow-lg text-lg">
-                        حفظ السجل
-                    </button>
-                </div>
-            </form>
-        </div>
-
-        <!-- قسم جدول السجلات والبحث -->
-        <div id="section-records" class="bg-gray-800 p-6 rounded-xl shadow-lg hidden animate-fade">
-            <div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4 border-b border-gray-700 pb-4">
-                <h2 class="text-lg font-semibold text-cyan-100">سجل المرضى</h2>
-                <input type="text" id="searchInput" onkeyup="renderTable()" placeholder="🔍 ابحث عن اسم المريض..." class="w-full md:w-1/2 bg-gray-900 border border-gray-600 text-white rounded-full p-2 px-4 focus:ring-2 focus:ring-cyan-500 focus:outline-none transition">
-            </div>
-            
-            <div class="overflow-x-auto">
-                <table class="w-full text-right whitespace-nowrap">
-                    <thead>
-                        <tr class="bg-gray-700 text-gray-300 text-sm">
-                            <th class="p-3 rounded-tr-lg">الاسم</th>
-                            <th class="p-3">التاريخ</th>
-                            <th class="p-3">التكلفة</th>
-                            <th class="p-3">المدفوع</th>
-                            <th class="p-3">الدين</th>
-                            <th class="p-3">الحالة</th>
-                            <th class="p-3">المعالجة</th>
-                            <th class="p-3 rounded-tl-lg text-center">خيارات</th>
-                        </tr>
-                    </thead>
-                    <tbody id="patientsTableBody" class="divide-y divide-gray-700">
-                        <!-- البيانات -->
-                    </tbody>
-                </table>
+            <h3 id="deleteModalTitle" class="modal-title">تأكيد حذف السجل</h3>
+            <p class="modal-desc">هل أنت متأكد من حذف سجل المريض <strong id="deletePatientName"></strong> بشكل نهائي؟ لا يمكن التراجع عن هذا الإجراء.</p>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-danger" onclick="confirmDeletePatient()">
+                    <svg class="icon icon-sm"><use href="#i-trash"/></svg>
+                    حذف نهائياً
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="closeDeleteModal()">إلغاء</button>
             </div>
         </div>
     </div>
 
-    <script>
-        document.getElementById('visitDate').valueAsDate = new Date();
-        let patients = JSON.parse(localStorage.getItem('clinicPatientsPro')) || [];
-        let editingIndex = -1;
+    <div class="app-shell">
+        <!-- Desktop Sidebar (RTL Right Side) -->
+        <aside class="sidebar" aria-label="التنقل الرئيسي">
+            <div class="sidebar-brand">
+                <img src="logo.png" alt="شعار عيادة الجلدية" class="brand-logo">
+                <div class="brand-text">
+                    <div class="brand-title">عيادة الجلدية</div>
+                    <div class="brand-subtitle">نظام إدارة العيادة</div>
+                </div>
+            </div>
 
+            <div class="sidebar-nav-label">القائمة الرئيسية</div>
+            <nav class="sidebar-nav">
+                <button type="button" id="btn-dashboard" onclick="switchTab('dashboard')" class="nav-item active" aria-current="page">
+                    <svg class="icon"><use href="#i-dashboard"/></svg>
+                    <span>الرئيسية</span>
+                </button>
+                <button type="button" id="btn-add" onclick="switchTab('add')" class="nav-item">
+                    <svg class="icon"><use href="#i-plus-circle"/></svg>
+                    <span>زيارة جديدة</span>
+                </button>
+                <button type="button" id="btn-records" onclick="switchTab('records')" class="nav-item">
+                    <svg class="icon"><use href="#i-records"/></svg>
+                    <span>السجلات</span>
+                    <span id="sidebar-records-count" class="nav-badge tabular">0</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-footer-icon">
+                    <svg class="icon icon-sm"><use href="#i-shield"/></svg>
+                </div>
+                <div class="sidebar-footer-text">
+                    <strong>حفظ محلي آمن</strong>
+                    بياناتك محفوظة على جهازك فقط وتعمل بدون إنترنت.
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Column -->
+        <div class="main-wrapper">
+            <!-- Sticky Header -->
+            <header class="topbar">
+                <div class="topbar-right">
+                    <div class="mobile-brand">
+                        <img src="logo.png" alt="شعار عيادة الجلدية" class="brand-logo brand-logo-sm">
+                        <div class="topbar-heading">
+                            <h1 id="topbar-title" class="topbar-title">لوحة التحكم</h1>
+                            <p id="topbar-subtitle" class="topbar-subtitle">ملخص الأداء المالي ومرضى العيادة</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topbar-left">
+                    <div class="date-chip" title="تاريخ اليوم">
+                        <svg class="icon icon-xs"><use href="#i-calendar"/></svg>
+                        <span id="header-date-label"></span>
+                    </div>
+                    <button type="button" id="topbar-add-cta" class="btn btn-primary btn-sm topbar-cta" onclick="switchTab('add')">
+                        <svg class="icon icon-sm"><use href="#i-plus"/></svg>
+                        زيارة جديدة
+                    </button>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="content">
+
+                <!-- ==============================
+                     1. Dashboard Section
+                     ============================== -->
+                <section id="section-dashboard" class="tab-section section-stack" aria-label="الرئيسية">
+                    <!-- Welcome & Quick Actions Strip -->
+                    <div class="welcome-strip">
+                        <div class="welcome-copy">
+                            <h2>أهلاً بك في عيادة الجلدية</h2>
+                            <p>نظرة سريعة ومحدّثة على الدخل، الديون، وزيارات اليوم.</p>
+                        </div>
+                        <div class="welcome-actions">
+                            <button type="button" class="btn btn-primary btn-sm" onclick="switchTab('add')">
+                                <svg class="icon icon-sm"><use href="#i-plus"/></svg>
+                                تسجيل زيارة
+                            </button>
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="switchTab('records')">
+                                <svg class="icon icon-sm"><use href="#i-records"/></svg>
+                                عرض السجلات
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- KPI Stats Grid -->
+                    <div class="stats-grid">
+                        <!-- الدخل الشهري -->
+                        <article class="stat-card">
+                            <div class="stat-top">
+                                <span class="stat-label">الدخل (هذا الشهر)</span>
+                                <div class="stat-icon stat-icon--teal">
+                                    <svg class="icon"><use href="#i-trending-up"/></svg>
+                                </div>
+                            </div>
+                            <div class="stat-values">
+                                <div class="stat-money-row">
+                                    <span class="stat-amount stat-amount--teal tabular" id="stat-month-syp">0</span>
+                                    <span class="currency-tag">ل.س</span>
+                                </div>
+                                <div class="stat-money-row">
+                                    <span class="stat-amount stat-amount--emerald tabular" id="stat-month-usd">0</span>
+                                    <span class="currency-tag currency-tag--usd">$</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- الدخل اليومي -->
+                        <article class="stat-card">
+                            <div class="stat-top">
+                                <span class="stat-label">الدخل (اليوم)</span>
+                                <div class="stat-icon stat-icon--sky">
+                                    <svg class="icon"><use href="#i-wallet"/></svg>
+                                </div>
+                            </div>
+                            <div class="stat-values">
+                                <div class="stat-money-row">
+                                    <span class="stat-amount tabular" id="stat-today-syp">0</span>
+                                    <span class="currency-tag">ل.س</span>
+                                </div>
+                                <div class="stat-money-row">
+                                    <span class="stat-amount stat-amount--emerald tabular" id="stat-today-usd">0</span>
+                                    <span class="currency-tag currency-tag--usd">$</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- إجمالي الديون -->
+                        <article class="stat-card">
+                            <div class="stat-top">
+                                <span class="stat-label">إجمالي الديون المتراكمة</span>
+                                <div class="stat-icon stat-icon--red">
+                                    <svg class="icon"><use href="#i-alert-circle"/></svg>
+                                </div>
+                            </div>
+                            <div class="stat-values">
+                                <div class="stat-money-row">
+                                    <span class="stat-amount stat-amount--debt tabular" id="stat-debt-syp">0</span>
+                                    <span class="currency-tag currency-tag--debt">ل.س</span>
+                                </div>
+                                <div class="stat-money-row">
+                                    <span class="stat-amount stat-amount--debt tabular" id="stat-debt-usd">0</span>
+                                    <span class="currency-tag currency-tag--debt">$</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- مرضى اليوم -->
+                        <article class="stat-card">
+                            <div class="stat-top">
+                                <span class="stat-label">مرضى اليوم</span>
+                                <div class="stat-icon stat-icon--indigo">
+                                    <svg class="icon"><use href="#i-users"/></svg>
+                                </div>
+                            </div>
+                            <div class="stat-values">
+                                <div id="stat-today-patients" class="stat-big-number tabular">0</div>
+                                <div class="stat-meta">إجمالي السجلات: <strong id="stat-total-records" class="tabular">0</strong></div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Lower Dashboard Grid: Recent Visits + Backup -->
+                    <div class="dashboard-grid">
+                        <!-- Recent Visits Card -->
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title-group">
+                                    <div class="stat-icon stat-icon--teal" style="width:36px;height:36px;border-radius:10px;">
+                                        <svg class="icon icon-sm"><use href="#i-stethoscope"/></svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="card-title">آخر الزيارات المسجّلة</h3>
+                                        <p class="card-subtitle">أحدث 5 مراجعات في العيادة</p>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="switchTab('records')">
+                                    عرض الكل
+                                    <svg class="icon icon-xs"><use href="#i-arrow-left"/></svg>
+                                </button>
+                            </div>
+                            <div id="recentVisitsContainer" class="recent-list">
+                                <!-- Rendered via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Backup & Data Card -->
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title-group">
+                                    <div class="stat-icon stat-icon--emerald" style="width:36px;height:36px;border-radius:10px;">
+                                        <svg class="icon icon-sm"><use href="#i-database"/></svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="card-title">النسخ الاحتياطي والبيانات</h3>
+                                        <p class="card-subtitle">تصدير واستيراد بصيغة CSV</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body backup-panel">
+                                <div class="backup-note">
+                                    <svg class="icon icon-sm"><use href="#i-info"/></svg>
+                                    <span>قم بتصدير السجلات دورياً للاحتفاظ بنسخة احتياطية آمنة، أو استورد ملف CSV سابق لاسترجاع بياناتك مباشرة.</span>
+                                </div>
+                                <div class="backup-actions">
+                                    <button type="button" onclick="exportToExcel()" class="btn btn-emerald">
+                                        <svg class="icon icon-sm"><use href="#i-download"/></svg>
+                                        تصدير (Excel)
+                                    </button>
+                                    <label class="btn btn-amber-soft">
+                                        <svg class="icon icon-sm"><use href="#i-upload"/></svg>
+                                        استيراد (CSV)
+                                        <input type="file" accept=".csv" class="sr-only" onchange="importFromExcel(event)">
+                                    </label>
+                                </div>
+                                <div class="backup-stats-row">
+                                    <span>عدد السجلات القابلة للتصدير</span>
+                                    <strong id="backup-records-count" class="tabular">0 سجل</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==============================
+                     2. Add / Edit Visit Section
+                     ============================== -->
+                <section id="section-add" class="tab-section hidden" aria-label="زيارة جديدة">
+                    <div class="card form-card">
+                        <div class="card-header">
+                            <div class="card-title-group">
+                                <div class="stat-icon stat-icon--teal" style="width:38px;height:38px;border-radius:11px;">
+                                    <svg class="icon icon-sm" id="formHeaderIcon"><use href="#i-plus-circle"/></svg>
+                                </div>
+                                <div>
+                                    <h2 id="formTitle" class="card-title">تسجيل بيانات الزيارة</h2>
+                                    <p id="formSubtitle" class="card-subtitle">أدخل بيانات المريض وتفاصيل العلاج والدفعة المالية</p>
+                                </div>
+                            </div>
+                            <button type="button" id="cancelEditBtn" onclick="cancelEdit()" class="btn btn-danger-soft btn-sm hidden">
+                                <svg class="icon icon-xs"><use href="#i-x"/></svg>
+                                إلغاء التعديل
+                            </button>
+                        </div>
+
+                        <div class="card-body">
+                            <form id="clinicForm" class="form-grid" novalidate>
+                                <div class="form-group">
+                                    <label for="patientName" class="form-label">
+                                        اسم المريض <span class="req-mark">*</span>
+                                    </label>
+                                    <input type="text" id="patientName" required class="form-control" placeholder="أدخل الاسم الكامل للمريض" autocomplete="off">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="visitDate" class="form-label">
+                                        تاريخ الزيارة <span class="req-mark">*</span>
+                                    </label>
+                                    <input type="date" id="visitDate" required class="form-control tabular">
+                                </div>
+
+                                <div class="form-group col-span-2">
+                                    <label for="currency" class="form-label">عملة الدفع</label>
+                                    <!-- Accessible select preserved for compatibility -->
+                                    <select id="currency" class="sr-only" tabindex="-1" aria-label="عملة الدفع">
+                                        <option value="SYP">ليرة سورية (SYP)</option>
+                                        <option value="USD">دولار أمريكي (USD)</option>
+                                    </select>
+                                    <div class="currency-switch" role="group" aria-label="اختيار عملة الدفع">
+                                        <button type="button" id="cur-btn-SYP" class="currency-option active" onclick="setCurrency('SYP')">
+                                            <span>ليرة سورية</span>
+                                            <span class="currency-tag">SYP</span>
+                                        </button>
+                                        <button type="button" id="cur-btn-USD" class="currency-option" onclick="setCurrency('USD')">
+                                            <span>دولار أمريكي</span>
+                                            <span class="currency-tag currency-tag--usd">USD</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="totalCost" class="form-label">
+                                        إجمالي تكلفة العلاج <span class="req-mark">*</span>
+                                    </label>
+                                    <div class="input-wrapper">
+                                        <input type="text" inputmode="decimal" id="totalCost" required class="form-control has-suffix tabular" placeholder="مثال: 1000" oninput="updatePaymentPreview()">
+                                        <span class="input-suffix" id="costCurrencySuffix">ل.س</span>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="payment" class="form-label">
+                                        المبلغ المدفوع فعلياً <span class="req-mark">*</span>
+                                    </label>
+                                    <div class="input-wrapper">
+                                        <input type="text" inputmode="decimal" id="payment" required class="form-control has-suffix tabular" placeholder="مثال: 500" oninput="updatePaymentPreview()">
+                                        <span class="input-suffix" id="paidCurrencySuffix">ل.س</span>
+                                    </div>
+                                </div>
+
+                                <!-- Live Calculation Summary -->
+                                <div id="paymentPreview" class="payment-preview col-span-2" aria-live="polite">
+                                    <div class="preview-cell">
+                                        <span class="preview-label">التكلفة</span>
+                                        <span id="previewCost" class="preview-value tabular">0 ل.س</span>
+                                    </div>
+                                    <div class="preview-cell">
+                                        <span class="preview-label">المدفوع</span>
+                                        <span id="previewPaid" class="preview-value tabular">0 ل.س</span>
+                                    </div>
+                                    <div class="preview-cell">
+                                        <span class="preview-label" id="previewDebtLabel">المتبقي (الدين)</span>
+                                        <span id="previewDebt" class="preview-value preview-debt-val tabular">0 ل.س</span>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="condition" class="form-label">
+                                        الحالة الطبية / التشخيص <span class="req-mark">*</span>
+                                    </label>
+                                    <input type="text" id="condition" required class="form-control" placeholder="مثال: التهاب جلد، أكزيما، فحص روتيني">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="treatment" class="form-label">المعالجة / ملاحظات</label>
+                                    <input type="text" id="treatment" class="form-control" placeholder="الوصفة الطبية أو أي ملاحظات إضافية">
+                                </div>
+
+                                <div class="form-actions col-span-2">
+                                    <button type="submit" id="submitBtn" class="btn btn-primary btn-lg">
+                                        <svg class="icon icon-sm"><use href="#i-check-circle"/></svg>
+                                        <span id="submitBtnText">حفظ السجل</span>
+                                    </button>
+                                    <button type="button" class="btn btn-secondary btn-lg" onclick="handleFormSecondaryAction()">
+                                        <span id="secondaryFormBtnText">تفريغ الحقول</span>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==============================
+                     3. Records Section
+                     ============================== -->
+                <section id="section-records" class="tab-section hidden" aria-label="سجل المرضى">
+                    <div class="card">
+                        <div class="records-toolbar">
+                            <div class="records-toolbar-top">
+                                <div class="card-title-group">
+                                    <div class="stat-icon stat-icon--teal" style="width:36px;height:36px;border-radius:10px;">
+                                        <svg class="icon icon-sm"><use href="#i-records"/></svg>
+                                    </div>
+                                    <div>
+                                        <h2 class="card-title">سجل المرضى</h2>
+                                        <p id="recordsCountLabel" class="card-subtitle tabular">0 سجل</p>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn btn-primary btn-sm" onclick="switchTab('add')">
+                                    <svg class="icon icon-sm"><use href="#i-plus"/></svg>
+                                    إضافة زيارة
+                                </button>
+                            </div>
+
+                            <div class="records-controls">
+                                <div class="search-box">
+                                    <svg class="icon icon-sm search-icon"><use href="#i-search"/></svg>
+                                    <input type="text" id="searchInput" onkeyup="renderTable()" oninput="toggleSearchClear()" placeholder="ابحث عن اسم المريض..." class="search-input" aria-label="ابحث عن اسم المريض">
+                                    <button type="button" id="searchClearBtn" class="search-clear hidden" onclick="clearSearch()" aria-label="مسح البحث">
+                                        <svg class="icon icon-xs"><use href="#i-x"/></svg>
+                                    </button>
+                                </div>
+
+                                <div class="filter-pills" role="group" aria-label="تصفية السجلات">
+                                    <button type="button" class="filter-pill active" id="filter-all" onclick="setStatusFilter('all')">الكل</button>
+                                    <button type="button" class="filter-pill" id="filter-debt" onclick="setStatusFilter('debt')">عليهم ديون</button>
+                                    <button type="button" class="filter-pill" id="filter-paid" onclick="setStatusFilter('paid')">مسدد بالكامل</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Desktop Table -->
+                        <div class="table-wrap" id="recordsTableWrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>المريض</th>
+                                        <th>التاريخ</th>
+                                        <th>التكلفة</th>
+                                        <th>المدفوع</th>
+                                        <th>الدين</th>
+                                        <th>الحالة</th>
+                                        <th>المعالجة</th>
+                                        <th style="text-align:center;">خيارات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="patientsTableBody">
+                                    <!-- Rendered via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Mobile Card List -->
+                        <div id="mobileRecordsList" class="mobile-records-list">
+                            <!-- Rendered via JS -->
+                        </div>
+
+                        <!-- Empty State -->
+                        <div id="recordsEmptyState" class="empty-state hidden">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="التنقل السفلي">
+        <button type="button" id="m-btn-dashboard" onclick="switchTab('dashboard')" class="bottom-nav-item active" aria-current="page">
+            <span class="bottom-nav-icon-wrap">
+                <svg class="icon"><use href="#i-dashboard"/></svg>
+            </span>
+            <span>الرئيسية</span>
+        </button>
+        <button type="button" id="m-btn-add" onclick="switchTab('add')" class="bottom-nav-item">
+            <span class="bottom-nav-icon-wrap">
+                <svg class="icon"><use href="#i-plus-circle"/></svg>
+            </span>
+            <span>زيارة جديدة</span>
+        </button>
+        <button type="button" id="m-btn-records" onclick="switchTab('records')" class="bottom-nav-item">
+            <span class="bottom-nav-icon-wrap">
+                <svg class="icon"><use href="#i-records"/></svg>
+                <span id="mobile-records-count" class="mobile-nav-dot tabular hidden">0</span>
+            </span>
+            <span>السجلات</span>
+        </button>
+    </nav>
+
+    <script>
+        // =========================================================
+        // State & Storage (100% compatible with existing schema)
+        // =========================================================
+        const STORAGE_KEY = 'clinicPatientsPro';
+        let patients = [];
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            const parsed = raw ? JSON.parse(raw) : [];
+            patients = Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+            console.warn('Failed to parse localStorage data:', err);
+            patients = [];
+        }
+
+        let editingIndex = -1;
+        let pendingDeleteIndex = -1;
+        let activeFilter = 'all';
+        let currentTab = 'dashboard';
+
+        const TAB_META = {
+            dashboard: { title: 'لوحة التحكم', subtitle: 'ملخص الأداء المالي ومرضى العيادة' },
+            add: { title: 'زيارة جديدة', subtitle: 'تسجيل بيانات مريض وزيارة جديدة' },
+            records: { title: 'سجل المرضى', subtitle: 'البحث واستعراض وإدارة جميع الزيارات' }
+        };
+
+        // Initialize today's date
+        document.getElementById('visitDate').valueAsDate = new Date();
+        updateHeaderDate();
+
+        function updateHeaderDate() {
+            const el = document.getElementById('header-date-label');
+            if (!el) return;
+            try {
+                el.textContent = new Date().toLocaleDateString('ar-SY', {
+                    weekday: 'short',
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric'
+                });
+            } catch {
+                el.textContent = new Date().toISOString().split('T')[0];
+            }
+        }
+
+        // =========================================================
+        // Helpers
+        // =========================================================
+        function parseNumeric(val) {
+            const cleaned = String(val ?? '').replace(/[^0-9.-]+/g, '');
+            const num = parseFloat(cleaned);
+            return Number.isFinite(num) ? num : 0;
+        }
+
+        function formatNumber(val) {
+            return parseNumeric(val).toLocaleString('en-US');
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function getInitials(name) {
+            const clean = String(name || '').trim();
+            if (!clean) return 'م';
+            const parts = clean.split(/\s+/);
+            if (parts.length >= 2) {
+                return (parts[0][0] + parts[1][0]).toUpperCase();
+            }
+            return clean.slice(0, 2).toUpperCase();
+        }
+
+        function getCurrencySymbol(cur) {
+            return cur === 'USD' ? '$' : 'ل.س';
+        }
+
+        // =========================================================
+        // Toast Notifications
+        // =========================================================
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+
+            const iconMap = {
+                success: '#i-check-circle',
+                error: '#i-alert-circle',
+                warning: '#i-alert-circle',
+                info: '#i-info'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `toast toast--${type}`;
+            toast.setAttribute('role', 'status');
+            toast.innerHTML = `
+                <div class="toast-icon">
+                    <svg class="icon icon-sm"><use href="${iconMap[type] || '#i-info'}"/></svg>
+                </div>
+                <span>${escapeHtml(message)}</span>
+            `;
+
+            const dismiss = () => {
+                if (toast.classList.contains('toast-out')) return;
+                toast.classList.add('toast-out');
+                setTimeout(() => toast.remove(), 220);
+            };
+
+            toast.addEventListener('click', dismiss);
+            container.appendChild(toast);
+            setTimeout(dismiss, 3400);
+        }
+
+        // =========================================================
+        // Persistence
+        // =========================================================
         function saveData() {
-            localStorage.setItem('clinicPatientsPro', JSON.stringify(patients));
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(patients));
             updateDashboard();
         }
 
+        // =========================================================
+        // Navigation
+        // =========================================================
         function switchTab(tab) {
-            if(tab === 'add' && editingIndex === -1) {
+            if (tab === 'add' && editingIndex === -1 && currentTab !== 'add') {
                 resetForm();
             }
+
+            currentTab = tab;
+
             ['dashboard', 'add', 'records'].forEach(t => {
-                document.getElementById('section-' + t).classList.add('hidden');
-                document.getElementById('btn-' + t).className = "flex-1 md:flex-none px-4 py-2 rounded-lg font-bold transition bg-gray-700 text-gray-400 hover:bg-gray-600";
+                const sec = document.getElementById('section-' + t);
+                const dBtn = document.getElementById('btn-' + t);
+                const mBtn = document.getElementById('m-btn-' + t);
+
+                if (t === tab) {
+                    sec.classList.remove('hidden');
+                    // Restart subtle entrance animation
+                    sec.style.animation = 'none';
+                    void sec.offsetWidth;
+                    sec.style.animation = '';
+
+                    dBtn.classList.add('active');
+                    dBtn.setAttribute('aria-current', 'page');
+                    mBtn.classList.add('active');
+                    mBtn.setAttribute('aria-current', 'page');
+                } else {
+                    sec.classList.add('hidden');
+                    dBtn.classList.remove('active');
+                    dBtn.removeAttribute('aria-current');
+                    mBtn.classList.remove('active');
+                    mBtn.removeAttribute('aria-current');
+                }
             });
-            document.getElementById('section-' + tab).classList.remove('hidden');
-            document.getElementById('btn-' + tab).className = "flex-1 md:flex-none px-4 py-2 rounded-lg font-bold transition bg-cyan-600 text-gray-900 shadow";
-            
-            if(tab === 'records') renderTable();
-            if(tab === 'dashboard') updateDashboard();
+
+            // Header context
+            const meta = TAB_META[tab] || TAB_META.dashboard;
+            document.getElementById('topbar-title').textContent = (tab === 'add' && editingIndex > -1) ? 'تعديل سجل' : meta.title;
+            document.getElementById('topbar-subtitle').textContent = (tab === 'add' && editingIndex > -1)
+                ? 'تحديث بيانات المريض والدفعة المالية'
+                : meta.subtitle;
+
+            // Hide redundant CTA when already on the add screen
+            const cta = document.getElementById('topbar-add-cta');
+            if (cta) {
+                cta.style.visibility = tab === 'add' ? 'hidden' : 'visible';
+            }
+
+            if (tab === 'records') renderTable();
+            if (tab === 'dashboard') updateDashboard();
+            if (tab === 'add') updatePaymentPreview();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
+        // =========================================================
+        // Currency Switcher & Live Debt Preview
+        // =========================================================
+        function setCurrency(cur) {
+            const normalized = cur === 'USD' ? 'USD' : 'SYP';
+            document.getElementById('currency').value = normalized;
+
+            document.getElementById('cur-btn-SYP').classList.toggle('active', normalized === 'SYP');
+            document.getElementById('cur-btn-USD').classList.toggle('active', normalized === 'USD');
+
+            const sym = getCurrencySymbol(normalized);
+            document.getElementById('costCurrencySuffix').textContent = sym;
+            document.getElementById('paidCurrencySuffix').textContent = sym;
+            updatePaymentPreview();
+        }
+
+        function updatePaymentPreview() {
+            const cur = document.getElementById('currency').value || 'SYP';
+            const sym = getCurrencySymbol(cur);
+            const tCostRaw = document.getElementById('totalCost').value;
+            const pPaidRaw = document.getElementById('payment').value;
+            const cost = parseNumeric(tCostRaw);
+            const paid = parseNumeric(pPaidRaw);
+            const diff = cost - paid;
+
+            document.getElementById('previewCost').textContent = `${cost.toLocaleString('en-US')} ${sym}`;
+            document.getElementById('previewPaid').textContent = `${paid.toLocaleString('en-US')} ${sym}`;
+
+            const previewBox = document.getElementById('paymentPreview');
+            const debtLabel = document.getElementById('previewDebtLabel');
+            const debtValEl = document.getElementById('previewDebt');
+
+            previewBox.classList.remove('has-debt', 'is-paid');
+
+            if (!tCostRaw.trim() && !pPaidRaw.trim()) {
+                debtLabel.textContent = 'المتبقي (الدين)';
+                debtValEl.textContent = `0 ${sym}`;
+                return;
+            }
+
+            if (diff > 0) {
+                previewBox.classList.add('has-debt');
+                debtLabel.textContent = 'دين متبقي';
+                debtValEl.textContent = `${diff.toLocaleString('en-US')} ${sym}`;
+            } else {
+                previewBox.classList.add('is-paid');
+                debtLabel.textContent = 'حالة الدفع';
+                debtValEl.textContent = 'مسدد بالكامل';
+            }
+        }
+
+        // =========================================================
+        // Dashboard Updates
+        // =========================================================
         function updateDashboard() {
             const today = new Date().toISOString().split('T')[0];
             const currentMonth = today.substring(0, 7);
 
             let todaySYP = 0, todayUSD = 0, monthSYP = 0, monthUSD = 0;
-            let debtSYP = 0, debtUSD = 0; 
+            let debtSYP = 0, debtUSD = 0;
             let todayPatients = 0;
 
             patients.forEach(p => {
-                let paymentVal = parseFloat(String(p.payment).replace(/[^0-9.-]+/g,"")) || 0;
-                let debtVal = parseFloat(String(p.debt).replace(/[^0-9.-]+/g,"")) || 0;
-                let cur = p.currency || 'SYP';
-                
-                if (p.date === today) {
-                    if(cur === 'USD') todayUSD += paymentVal; else todaySYP += paymentVal;
+                const paymentVal = parseNumeric(p.payment);
+                const debtVal = parseNumeric(p.debt);
+                const cur = p.currency || 'SYP';
+                const pDate = String(p.date || '');
+
+                if (pDate === today) {
+                    if (cur === 'USD') todayUSD += paymentVal; else todaySYP += paymentVal;
                     todayPatients++;
                 }
-                if (p.date.startsWith(currentMonth)) {
-                    if(cur === 'USD') monthUSD += paymentVal; else monthSYP += paymentVal;
+                if (pDate.startsWith(currentMonth)) {
+                    if (cur === 'USD') monthUSD += paymentVal; else monthSYP += paymentVal;
                 }
-                
-                // تجميع الديون
-                if(debtVal > 0) {
-                    if(cur === 'USD') debtUSD += debtVal; else debtSYP += debtVal;
+                if (debtVal > 0) {
+                    if (cur === 'USD') debtUSD += debtVal; else debtSYP += debtVal;
                 }
             });
 
-            document.getElementById('stat-today-syp').innerText = todaySYP.toLocaleString();
-            document.getElementById('stat-today-usd').innerText = todayUSD.toLocaleString();
-            document.getElementById('stat-month-syp').innerText = monthSYP.toLocaleString();
-            document.getElementById('stat-month-usd').innerText = monthUSD.toLocaleString();
-            
-            // تحديث بطاقة الديون
-            document.getElementById('stat-debt-syp').innerText = debtSYP.toLocaleString();
-            document.getElementById('stat-debt-usd').innerText = debtUSD.toLocaleString();
+            document.getElementById('stat-today-syp').innerText = todaySYP.toLocaleString('en-US');
+            document.getElementById('stat-today-usd').innerText = todayUSD.toLocaleString('en-US');
+            document.getElementById('stat-month-syp').innerText = monthSYP.toLocaleString('en-US');
+            document.getElementById('stat-month-usd').innerText = monthUSD.toLocaleString('en-US');
+            document.getElementById('stat-debt-syp').innerText = debtSYP.toLocaleString('en-US');
+            document.getElementById('stat-debt-usd').innerText = debtUSD.toLocaleString('en-US');
+            document.getElementById('stat-today-patients').innerText = todayPatients.toLocaleString('en-US');
 
-            document.getElementById('stat-today-patients').innerText = todayPatients;
+            // Record count badges
+            const total = patients.length;
+            document.getElementById('stat-total-records').innerText = total.toLocaleString('en-US');
+            document.getElementById('sidebar-records-count').innerText = total;
+            document.getElementById('backup-records-count').innerText = `${total.toLocaleString('en-US')} سجل`;
+
+            const mobileBadge = document.getElementById('mobile-records-count');
+            if (total > 0) {
+                mobileBadge.textContent = total > 99 ? '99+' : total;
+                mobileBadge.classList.remove('hidden');
+            } else {
+                mobileBadge.classList.add('hidden');
+            }
+
+            renderRecentVisits();
+        }
+
+        function renderRecentVisits() {
+            const container = document.getElementById('recentVisitsContainer');
+            if (!container) return;
+
+            if (patients.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="padding: 2rem 1.25rem;">
+                        <div class="empty-icon">
+                            <svg class="icon icon-lg"><use href="#i-stethoscope"/></svg>
+                        </div>
+                        <div class="empty-title">لا توجد زيارات مسجّلة بعد</div>
+                        <p class="empty-desc">ابدأ بتسجيل أول زيارة لمريض وستظهر هنا أحدث المراجعات تلقائياً.</p>
+                        <button type="button" class="btn btn-primary btn-sm" onclick="switchTab('add')">
+                            <svg class="icon icon-sm"><use href="#i-plus"/></svg>
+                            تسجيل أول زيارة
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            const recent = patients
+                .map((p, index) => ({ ...p, originalIndex: index }))
+                .reverse()
+                .slice(0, 5);
+
+            container.innerHTML = recent.map(patient => {
+                const debtVal = parseNumeric(patient.debt);
+                const sym = getCurrencySymbol(patient.currency);
+                const hasDebt = debtVal > 0;
+                const badge = hasDebt
+                    ? `<span class="badge badge-red tabular">دين ${debtVal.toLocaleString('en-US')} ${sym}</span>`
+                    : `<span class="badge badge-emerald">مسدد</span>`;
+
+                return `
+                    <div class="recent-item" style="cursor:pointer;" onclick="editPatient(${patient.originalIndex})" title="اضغط للتعديل">
+                        <div class="avatar ${hasDebt ? 'avatar--debt' : ''}">${escapeHtml(getInitials(patient.name))}</div>
+                        <div class="recent-info">
+                            <div class="recent-name">${escapeHtml(patient.name)}</div>
+                            <div class="recent-sub">${escapeHtml(patient.condition)} &bull; <span class="tabular">${escapeHtml(patient.date)}</span></div>
+                        </div>
+                        <div class="recent-right">
+                            <span class="recent-paid tabular">${formatNumber(patient.payment)} ${sym}</span>
+                            ${badge}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // =========================================================
+        // Records Rendering (Table + Mobile Cards + Filter + Empty)
+        // =========================================================
+        function setStatusFilter(filter) {
+            activeFilter = filter;
+            ['all', 'debt', 'paid'].forEach(f => {
+                document.getElementById('filter-' + f).classList.toggle('active', f === filter);
+            });
+            renderTable();
+        }
+
+        function toggleSearchClear() {
+            const val = document.getElementById('searchInput').value;
+            document.getElementById('searchClearBtn').classList.toggle('hidden', !val);
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            toggleSearchClear();
+            renderTable();
+        }
+
+        function resetFiltersAndSearch() {
+            document.getElementById('searchInput').value = '';
+            toggleSearchClear();
+            setStatusFilter('all');
         }
 
         function renderTable() {
-            const searchQuery = document.getElementById('searchInput').value.toLowerCase();
+            const searchQuery = document.getElementById('searchInput').value.trim().toLowerCase();
             const tbody = document.getElementById('patientsTableBody');
+            const mobileList = document.getElementById('mobileRecordsList');
+            const emptyState = document.getElementById('recordsEmptyState');
+            const tableWrap = document.getElementById('recordsTableWrap');
+            const countLabel = document.getElementById('recordsCountLabel');
+
+            toggleSearchClear();
+
+            const filteredPatients = patients
+                .map((p, index) => ({ ...p, originalIndex: index }))
+                .reverse()
+                .filter(p => {
+                    const nameMatch = String(p.name || '').toLowerCase().includes(searchQuery);
+                    if (!nameMatch) return false;
+                    const debtVal = parseNumeric(p.debt);
+                    if (activeFilter === 'debt') return debtVal > 0;
+                    if (activeFilter === 'paid') return debtVal <= 0;
+                    return true;
+                });
+
+            if (searchQuery || activeFilter !== 'all') {
+                countLabel.textContent = `${filteredPatients.length.toLocaleString('en-US')} من أصل ${patients.length.toLocaleString('en-US')} سجل`;
+            } else {
+                countLabel.textContent = `${patients.length.toLocaleString('en-US')} سجل`;
+            }
+
             tbody.innerHTML = '';
-            
-            let filteredPatients = patients.map((p, index) => ({ ...p, originalIndex: index }))
-                                           .reverse()
-                                           .filter(p => p.name.toLowerCase().includes(searchQuery));
+            mobileList.innerHTML = '';
 
-            filteredPatients.forEach(patient => {
-                let debtVal = parseFloat(patient.debt) || 0;
-                let debtColor = debtVal > 0 ? 'text-red-400 font-bold bg-red-900/20 rounded px-2' : 'text-gray-400';
-                let curSymbol = patient.currency === 'USD' ? '$' : 'ل.س';
+            if (filteredPatients.length === 0) {
+                tableWrap.classList.add('hidden');
+                mobileList.classList.add('hidden');
+                emptyState.classList.remove('hidden');
 
-                tbody.innerHTML += `
-                    <tr class="hover:bg-gray-700 text-sm text-gray-200 transition">
-                        <td class="p-3 font-semibold text-cyan-50">${patient.name}</td>
-                        <td class="p-3 text-gray-400">${patient.date}</td>
-                        <td class="p-3">${patient.totalCost} <span class="text-xs text-gray-500">${curSymbol}</span></td>
-                        <td class="p-3 text-cyan-400 font-bold">${patient.payment} <span class="text-xs">${curSymbol}</span></td>
-                        <td class="p-3 ${debtColor}">${patient.debt > 0 ? patient.debt + ' ' + curSymbol : '-'}</td>
-                        <td class="p-3">${patient.condition}</td>
-                        <td class="p-3 text-gray-400 max-w-xs truncate" title="${patient.treatment}">${patient.treatment}</td>
-                        <td class="p-3 text-center space-x-2 space-x-reverse">
-                            <button onclick="editPatient(${patient.originalIndex})" class="text-blue-400 hover:text-blue-300 font-bold px-2">تعديل</button>
-                            <button onclick="deletePatient(${patient.originalIndex})" class="text-red-400 hover:text-red-300 font-bold px-2">حذف</button>
+                if (patients.length === 0) {
+                    emptyState.innerHTML = `
+                        <div class="empty-icon">
+                            <svg class="icon icon-xl"><use href="#i-records"/></svg>
+                        </div>
+                        <h3 class="empty-title">لا توجد سجلات بعد</h3>
+                        <p class="empty-desc">عند إضافة زيارات المرضى ستظهر جميع السجلات هنا بشكل منظم وقابل للبحث.</p>
+                        <button type="button" class="btn btn-primary btn-sm" onclick="switchTab('add')">
+                            <svg class="icon icon-sm"><use href="#i-plus"/></svg>
+                            إضافة أول زيارة
+                        </button>
+                    `;
+                } else {
+                    emptyState.innerHTML = `
+                        <div class="empty-icon">
+                            <svg class="icon icon-xl"><use href="#i-search"/></svg>
+                        </div>
+                        <h3 class="empty-title">لا توجد نتائج مطابقة</h3>
+                        <p class="empty-desc">جرب تعديل كلمة البحث أو إعادة ضبط التصفية لعرض جميع السجلات.</p>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="resetFiltersAndSearch()">
+                            <svg class="icon icon-sm"><use href="#i-x"/></svg>
+                            مسح البحث والفلاتر
+                        </button>
+                    `;
+                }
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            tableWrap.classList.remove('hidden');
+            mobileList.classList.remove('hidden');
+
+            // Desktop table rows
+            tbody.innerHTML = filteredPatients.map(patient => {
+                const debtVal = parseNumeric(patient.debt);
+                const hasDebt = debtVal > 0;
+                const sym = getCurrencySymbol(patient.currency);
+                const debtCell = hasDebt
+                    ? `<span class="badge badge-red tabular">${debtVal.toLocaleString('en-US')} ${sym}</span>`
+                    : `<span class="badge badge-emerald">مسدد</span>`;
+
+                return `
+                    <tr>
+                        <td>
+                            <div class="cell-patient">
+                                <span class="avatar ${hasDebt ? 'avatar--debt' : ''}" style="width:34px;height:34px;font-size:0.76rem;">${escapeHtml(getInitials(patient.name))}</span>
+                                <span class="cell-patient-name">${escapeHtml(patient.name)}</span>
+                            </div>
+                        </td>
+                        <td class="tabular" style="color:var(--text-muted);">${escapeHtml(patient.date)}</td>
+                        <td class="tabular">${formatNumber(patient.totalCost)} <span style="font-size:0.74rem;color:var(--text-light);">${sym}</span></td>
+                        <td class="tabular" style="color:var(--primary-hover);font-weight:700;">${formatNumber(patient.payment)} <span style="font-size:0.74rem;font-weight:600;">${sym}</span></td>
+                        <td>${debtCell}</td>
+                        <td style="color:var(--text-secondary);font-weight:600;">${escapeHtml(patient.condition)}</td>
+                        <td><div class="cell-treatment" title="${escapeHtml(patient.treatment)}">${escapeHtml(patient.treatment || 'لا يوجد')}</div></td>
+                        <td>
+                            <div class="cell-actions">
+                                <button type="button" onclick="editPatient(${patient.originalIndex})" class="btn btn-sky-soft btn-sm" title="تعديل السجل">
+                                    <svg class="icon icon-xs"><use href="#i-edit"/></svg>
+                                    تعديل
+                                </button>
+                                <button type="button" onclick="deletePatient(${patient.originalIndex})" class="btn btn-danger-soft btn-sm" title="حذف السجل">
+                                    <svg class="icon icon-xs"><use href="#i-trash"/></svg>
+                                    حذف
+                                </button>
+                            </div>
                         </td>
                     </tr>
                 `;
-            });
+            }).join('');
+
+            // Mobile card items
+            mobileList.innerHTML = filteredPatients.map(patient => {
+                const debtVal = parseNumeric(patient.debt);
+                const hasDebt = debtVal > 0;
+                const sym = getCurrencySymbol(patient.currency);
+                const statusBadge = hasDebt
+                    ? `<span class="badge badge-red tabular">دين ${debtVal.toLocaleString('en-US')} ${sym}</span>`
+                    : `<span class="badge badge-emerald">مسدد</span>`;
+
+                return `
+                    <article class="record-card">
+                        <div class="record-card-header">
+                            <div class="record-card-person">
+                                <span class="avatar ${hasDebt ? 'avatar--debt' : ''}">${escapeHtml(getInitials(patient.name))}</span>
+                                <div>
+                                    <div class="record-card-name">${escapeHtml(patient.name)}</div>
+                                    <div class="record-card-date tabular">${escapeHtml(patient.date)}</div>
+                                </div>
+                            </div>
+                            ${statusBadge}
+                        </div>
+
+                        <div class="record-card-details">
+                            <div><strong>التشخيص:</strong> ${escapeHtml(patient.condition)}</div>
+                            <div><strong>المعالجة:</strong> ${escapeHtml(patient.treatment || 'لا يوجد')}</div>
+                        </div>
+
+                        <div class="record-card-money">
+                            <div class="money-col">
+                                <span class="money-col-label">التكلفة</span>
+                                <span class="money-col-val tabular">${formatNumber(patient.totalCost)} ${sym}</span>
+                            </div>
+                            <div class="money-col">
+                                <span class="money-col-label">المدفوع</span>
+                                <span class="money-col-val paid tabular">${formatNumber(patient.payment)} ${sym}</span>
+                            </div>
+                            <div class="money-col">
+                                <span class="money-col-label">الدين</span>
+                                <span class="money-col-val tabular ${hasDebt ? 'debt' : 'zero'}">${hasDebt ? debtVal.toLocaleString('en-US') + ' ' + sym : '0'}</span>
+                            </div>
+                        </div>
+
+                        <div class="record-card-actions">
+                            <button type="button" onclick="editPatient(${patient.originalIndex})" class="btn btn-sky-soft btn-sm">
+                                <svg class="icon icon-xs"><use href="#i-edit"/></svg>
+                                تعديل
+                            </button>
+                            <button type="button" onclick="deletePatient(${patient.originalIndex})" class="btn btn-danger-soft btn-sm">
+                                <svg class="icon icon-xs"><use href="#i-trash"/></svg>
+                                حذف
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
         }
 
+        // =========================================================
+        // CRUD Operations (preserving exact localStorage object shape)
+        // =========================================================
         function editPatient(index) {
-            editingIndex = index;
             const p = patients[index];
-            
-            document.getElementById('patientName').value = p.name;
-            document.getElementById('visitDate').value = p.date;
-            document.getElementById('currency').value = p.currency || 'SYP';
-            document.getElementById('totalCost').value = p.totalCost;
-            document.getElementById('payment').value = p.payment;
-            document.getElementById('condition').value = p.condition;
-            document.getElementById('treatment').value = p.treatment;
+            if (!p) return;
 
-            document.getElementById('formTitle').innerText = "تعديل بيانات المريض: " + p.name;
-            document.getElementById('submitBtn').innerText = "تحديث السجل";
+            editingIndex = index;
+
+            document.getElementById('patientName').value = p.name || '';
+            document.getElementById('visitDate').value = p.date || '';
+            setCurrency(p.currency || 'SYP');
+            document.getElementById('totalCost').value = p.totalCost ?? '';
+            document.getElementById('payment').value = p.payment ?? '';
+            document.getElementById('condition').value = p.condition || '';
+            document.getElementById('treatment').value = p.treatment || '';
+
+            document.getElementById('formTitle').innerText = 'تعديل بيانات المريض: ' + p.name;
+            document.getElementById('formSubtitle').innerText = 'قم بتعديل الحقول المطلوبة ثم اضغط على تحديث السجل';
+            document.getElementById('submitBtnText').innerText = 'تحديث السجل';
+            document.getElementById('secondaryFormBtnText').innerText = 'إلغاء التعديل';
             document.getElementById('cancelEditBtn').classList.remove('hidden');
-            
+
             switchTab('add');
+            updatePaymentPreview();
         }
 
         function deletePatient(index) {
-            if(confirm("هل أنت متأكد من حذف هذا السجل بشكل نهائي؟")) {
-                patients.splice(index, 1);
+            const p = patients[index];
+            if (!p) return;
+            pendingDeleteIndex = index;
+            document.getElementById('deletePatientName').textContent = p.name;
+            document.getElementById('deleteModal').classList.remove('hidden');
+        }
+
+        function confirmDeletePatient() {
+            if (pendingDeleteIndex > -1 && pendingDeleteIndex < patients.length) {
+                const removed = patients[pendingDeleteIndex];
+                patients.splice(pendingDeleteIndex, 1);
                 saveData();
                 renderTable();
+                showToast(`تم حذف سجل "${removed.name}" بنجاح.`, 'success');
+            }
+            closeDeleteModal();
+        }
+
+        function closeDeleteModal() {
+            pendingDeleteIndex = -1;
+            document.getElementById('deleteModal').classList.add('hidden');
+        }
+
+        function handleModalBackdrop(event) {
+            if (event.target.id === 'deleteModal') {
+                closeDeleteModal();
             }
         }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !document.getElementById('deleteModal').classList.contains('hidden')) {
+                closeDeleteModal();
+            }
+        });
 
         function cancelEdit() {
             editingIndex = -1;
@@ -275,116 +2948,194 @@
             switchTab('records');
         }
 
+        function handleFormSecondaryAction() {
+            if (editingIndex > -1) {
+                cancelEdit();
+            } else {
+                resetForm();
+                showToast('تم تفريغ حقول النموذج.', 'info');
+            }
+        }
+
         function resetForm() {
             document.getElementById('clinicForm').reset();
             document.getElementById('visitDate').valueAsDate = new Date();
-            document.getElementById('formTitle').innerText = "تسجيل بيانات الزيارة";
-            document.getElementById('submitBtn').innerText = "حفظ السجل";
+            setCurrency('SYP');
+            document.getElementById('formTitle').innerText = 'تسجيل بيانات الزيارة';
+            document.getElementById('formSubtitle').innerText = 'أدخل بيانات المريض وتفاصيل العلاج والدفعة المالية';
+            document.getElementById('submitBtnText').innerText = 'حفظ السجل';
+            document.getElementById('secondaryFormBtnText').innerText = 'تفريغ الحقول';
             document.getElementById('cancelEditBtn').classList.add('hidden');
             editingIndex = -1;
+            updatePaymentPreview();
         }
 
         document.getElementById('clinicForm').addEventListener('submit', function(e) {
             e.preventDefault();
-            
-            let tCost = document.getElementById('totalCost').value;
-            let pPaid = document.getElementById('payment').value;
-            let numCost = parseFloat(tCost.replace(/[^0-9.-]+/g,"")) || 0;
-            let numPaid = parseFloat(pPaid.replace(/[^0-9.-]+/g,"")) || 0;
-            let calculatedDebt = numCost - numPaid;
+
+            const name = document.getElementById('patientName').value.trim();
+            const date = document.getElementById('visitDate').value;
+            const tCost = document.getElementById('totalCost').value.trim();
+            const pPaid = document.getElementById('payment').value.trim();
+            const condition = document.getElementById('condition').value.trim();
+            const treatment = document.getElementById('treatment').value.trim();
+
+            if (!name || !date || !tCost || !pPaid || !condition) {
+                showToast('يرجى تعبئة جميع الحقول المطلوبة (*).', 'warning');
+                return;
+            }
+
+            const numCost = parseNumeric(tCost);
+            const numPaid = parseNumeric(pPaid);
+            const calculatedDebt = numCost - numPaid;
 
             const newPatientData = {
-                name: document.getElementById('patientName').value,
-                date: document.getElementById('visitDate').value,
-                currency: document.getElementById('currency').value,
+                name: name,
+                date: date,
+                currency: document.getElementById('currency').value || 'SYP',
                 totalCost: tCost,
                 payment: pPaid,
                 debt: calculatedDebt > 0 ? calculatedDebt : 0,
-                condition: document.getElementById('condition').value,
-                treatment: document.getElementById('treatment').value || 'لا يوجد'
+                condition: condition,
+                treatment: treatment || 'لا يوجد'
             };
-            
-            if (editingIndex > -1) {
+
+            const wasEditing = editingIndex > -1;
+            if (wasEditing) {
                 patients[editingIndex] = newPatientData;
             } else {
                 patients.push(newPatientData);
             }
-            
+
             saveData();
             resetForm();
-            
+
+            activeFilter = 'all';
+            ['all', 'debt', 'paid'].forEach(f => {
+                document.getElementById('filter-' + f).classList.toggle('active', f === 'all');
+            });
+
             switchTab('records');
             document.getElementById('searchInput').value = newPatientData.name;
             renderTable();
+
+            showToast(
+                wasEditing ? `تم تحديث سجل "${newPatientData.name}" بنجاح.` : `تم حفظ زيارة "${newPatientData.name}" بنجاح.`,
+                'success'
+            );
         });
 
+        // =========================================================
+        // Export / Import CSV (exact column order preserved)
+        // =========================================================
         function exportToExcel() {
-            if(patients.length === 0) return alert('لا يوجد بيانات لتصديرها');
+            if (patients.length === 0) {
+                showToast('لا توجد بيانات لتصديرها حالياً.', 'warning');
+                return;
+            }
+
             let csvContent = "\uFEFFالاسم,التاريخ,التكلفة,المدفوع,الدين,العملة,الحالة,المعالجة\n";
             patients.forEach(row => {
-                let name = row.name.replace(/,/g, ' ');
-                let cond = row.condition.replace(/,/g, ' - ');
-                let treat = row.treatment.replace(/,/g, ' - ').replace(/\n/g, ' ');
-                let cur = row.currency || 'SYP';
+                const name = String(row.name || '').replace(/,/g, ' ').replace(/\n/g, ' ');
+                const cond = String(row.condition || '').replace(/,/g, ' - ').replace(/\n/g, ' ');
+                const treat = String(row.treatment || '').replace(/,/g, ' - ').replace(/\n/g, ' ');
+                const cur = row.currency || 'SYP';
                 csvContent += `${name},${row.date},${row.totalCost},${row.payment},${row.debt},${cur},${cond},${treat}\n`;
             });
+
             const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-            const link = document.createElement("a");
-            link.href = URL.createObjectURL(blob);
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
             link.download = `نسخة_احتياطية_العيادة_${new Date().toISOString().split('T')[0]}.csv`;
-            document.body.appendChild(link); link.click(); document.body.removeChild(link);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+            showToast(`تم تصدير ${patients.length} سجل بنجاح.`, 'success');
         }
 
         function importFromExcel(event) {
             const file = event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
-            
+
             reader.onload = function(e) {
                 // تنظيف فواصل الأسطر المخفية التي يضيفها الويندوز والإكسل
-                const text = e.target.result.replace(/\r/g, '');
+                const text = String(e.target.result || '').replace(/\r/g, '');
                 const lines = text.split('\n');
                 let importedCount = 0;
 
-                if(lines.length < 2) {
-                    alert('الملف فارغ أو صيغته غير صحيحة.');
+                if (lines.length < 2) {
+                    showToast('الملف فارغ أو صيغته غير صحيحة.', 'error');
+                    event.target.value = '';
                     return;
                 }
 
-                // اكتشاف الفاصل تلقائياً: هل استخدم الإكسل فاصلة منقوطة أم عادية؟
+                // اكتشاف الفاصل تلقائياً: فاصلة منقوطة أم عادية
                 const delimiter = lines[0].includes(';') ? ';' : ',';
 
-                for(let i = 1; i < lines.length; i++) {
-                    if(!lines[i].trim()) continue;
-                    
+                for (let i = 1; i < lines.length; i++) {
+                    if (!lines[i].trim()) continue;
+
                     const cols = lines[i].split(delimiter);
-                    
-                    if(cols.length >= 8) {
-                        patients.push({ name: cols[0], date: cols[1], totalCost: cols[2], payment: cols[3], debt: cols[4], currency: cols[5], condition: cols[6], treatment: cols[7] });
+
+                    if (cols.length >= 8) {
+                        patients.push({
+                            name: cols[0],
+                            date: cols[1],
+                            totalCost: cols[2],
+                            payment: cols[3],
+                            debt: cols[4],
+                            currency: cols[5] || 'SYP',
+                            condition: cols[6],
+                            treatment: cols[7]
+                        });
                         importedCount++;
                     } else if (cols.length >= 7) {
-                        patients.push({ name: cols[0], date: cols[1], totalCost: cols[2], payment: cols[3], debt: cols[4], currency: 'SYP', condition: cols[5], treatment: cols[6] });
+                        patients.push({
+                            name: cols[0],
+                            date: cols[1],
+                            totalCost: cols[2],
+                            payment: cols[3],
+                            debt: cols[4],
+                            currency: 'SYP',
+                            condition: cols[5],
+                            treatment: cols[6]
+                        });
                         importedCount++;
                     }
                 }
-                
-                if(importedCount > 0) { 
-                    saveData(); 
-                    alert(`تم استيراد ${importedCount} سجل بنجاح!`); 
-                    switchTab('records'); 
+
+                if (importedCount > 0) {
+                    saveData();
+                    showToast(`تم استيراد ${importedCount} سجل بنجاح!`, 'success');
+                    switchTab('records');
+                    document.getElementById('searchInput').value = '';
                     renderTable();
                 } else {
-                    alert('لم يتم استيراد أي بيانات. تأكد من عدم العبث بعناوين الأعمدة في الإكسل.');
+                    showToast('لم يتم استيراد أي بيانات. تأكد من تنسيق أعمدة الملف.', 'warning');
                 }
-                event.target.value = ''; 
+                event.target.value = '';
             };
-            
-            // قراءة الملف بتشفير UTF-8 لضمان عدم ظهور الأحرف العربية كرموز غريبة
+
+            reader.onerror = function() {
+                showToast('حدث خطأ أثناء قراءة الملف.', 'error');
+                event.target.value = '';
+            };
+
             reader.readAsText(file, 'UTF-8');
         }
 
-        if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(err => console.log('SW Failed', err)); }
+        // Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js').catch(err => console.log('SW Failed', err));
+        }
+
+        // Initial Render
         updateDashboard();
+        updatePaymentPreview();
     </script>
 </body>
 </html>
